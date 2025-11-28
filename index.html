@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Colorful Real Time Clock</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    margin: 0;
+  }
+  #clock {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    font-size: 4rem;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    box-shadow:
+      0 0 10px #6a11cb,
+      0 0 20px #2575fc,
+      0 0 30px #6a11cb,
+      0 0 40px #2575fc;
+    color: #fff;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+  #clock::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    left: -6px;
+    right: -6px;
+    border-radius: 26px;
+    background: linear-gradient(45deg, #ff0057, #ff9900, #00ff99, #00ccff, #ff00cc, #ff0057);
+    background-size: 400% 400%;
+    animation: rainbowBorder 8s linear infinite;
+    z-index: -1;
+  }
+  @keyframes rainbowBorder {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  .time-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+  }
+  .digits {
+    font-weight: 900;
+    line-height: 1;
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.6),
+      0 0 20px rgba(255,255,255,0.4);
+  }
+  .label {
+    font-size: 1.2rem;
+    margin-top: 0.3rem;
+    font-weight: 600;
+    color: #ddd;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  }
+  .colon {
+    font-weight: 900;
+    user-select: none;
+    line-height: 2;
+    align-self: center;
+    color: #fff;
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.7),
+      0 0 15px rgba(255,255,255,0.5);
+      vertical-align: super;
+  }
+</style>
+</head>
+<body>
+
+<div id="clock" aria-live="polite" aria-label="Current time">
+  <div class="time-part" aria-label="hours">
+    <div class="digits" id="hours">00</div>
+    <div class="label">HOURS</div>
+  </div>
+  <div class="colon">:</div>
+  <div class="time-part" aria-label="minutes">
+    <div class="digits" id="minutes">00</div>
+    <div class="label">MINS</div>
+  </div>
+  <div class="colon">:</div>
+  <div class="time-part" aria-label="seconds">
+    <div class="digits" id="seconds">00</div>
+    <div class="label">SECS</div>
+  </div>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('hours').textContent = now.getHours().toString().padStart(2,'0');
+    document.getElementById('minutes').textContent = now.getMinutes().toString().padStart(2,'0');
+    document.getElementById('seconds').textContent = now.getSeconds().toString().padStart(2,'0');
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+</body>
+</html>
